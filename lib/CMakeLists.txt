@@ -1,25 +1,19 @@
 add_library(itmoloops_lib
-        itmoloops.h
         itmoloops.cpp
-
-        core/constants.h
-        core/types.h
-
-        dsl/parser.h
-        dsl/parser.cpp
-
-        audio/wav.h
-        audio/wav.cpp
-
-        music/notes.h
-        music/pitch_table.h
+        music/notes.cpp
         music/pitch_table.cpp
-
-        synth/instrument.h
         synth/instrument.cpp
-        synth/effects.h
         synth/effects.cpp
+        audio/wav.cpp
+        dsl/parser.cpp
 )
 
-target_include_directories(itmoloops_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(itmoloops_lib PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+if(UNIX AND NOT APPLE)
+  target_link_libraries(itmoloops_lib PUBLIC m)
+endif()
+
 target_compile_features(itmoloops_lib PUBLIC cxx_std_20)

@@ -15,6 +15,7 @@ int main(int argc, char** argv) {
 
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
+
         if (a == "--samples-dir") {
             if (i + 1 >= argc) {
                 std::cerr << "error: --samples-dir requires a value\n";
@@ -23,10 +24,12 @@ int main(int argc, char** argv) {
             samples_dir = argv[++i];
             continue;
         }
+
         if (a == "--help" || a == "-h") {
             std::cout << "usage: itmoloops <score.txt> [--samples-dir <dir>] <out.wav>\n";
             return 0;
         }
+
         positional.push_back(a);
     }
 

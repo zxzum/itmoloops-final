@@ -1,3 +1,2 @@
-add_executable(itmoloops main.cpp)
-
-target_link_libraries(itmoloops PRIVATE itmoloops_lib)
+add_subdirectory(cli)
+add_subdirectory(gui)

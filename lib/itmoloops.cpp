@@ -1,5 +1,6 @@
 #include "itmoloops.h"
 
+#include "filesystem"
 #include <iostream>
 #include <map>
 #include <string>
@@ -61,6 +62,15 @@ namespace itmoloops {
 
             const std::string score_dir = DirName(score_path);
 
+            std::string eff_samples_dir = samples_dir;
+            if (eff_samples_dir.empty()) {
+                namespace fs = std::filesystem;
+                std::error_code ec;
+                if (fs::exists("samples", ec) && fs::is_directory("samples", ec)) {
+                    eff_samples_dir = "samples";
+                }
+            }
+
             for (auto& kv : score->instruments) {
                 InstrumentCfg& inst = kv.second;
                 if (inst.type != "sampler") continue;
@@ -69,11 +79,12 @@ namespace itmoloops {
 
                 std::string rel = NormalizeRel(inst.sample);
 
-                if (!samples_dir.empty()) {
-                    if (StartsWith(rel, "samples/")) {
-                        rel = rel.substr(std::string("samples/").size());
-                    }
-                    inst.sample = JoinPath(samples_dir, rel);
+                if (StartsWith(rel, "samples/")) {
+                    rel = rel.substr(std::string("samples/").size());
+                }
+
+                if (!eff_samples_dir.empty()) {
+                    inst.sample = JoinPath(eff_samples_dir, rel);
                 } else {
                     inst.sample = JoinPath(score_dir, rel);
                 }
